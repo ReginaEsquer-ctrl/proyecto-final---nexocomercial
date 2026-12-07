@@ -4,10 +4,10 @@ Matrícula: 240104
 Materia: Administración de Servidores LITI 7-A-11
 Maestro: Froylan Alonso Pérez Alanis
 
-📋 1. Descripción del Proyecto
+1. Descripción del Proyecto
 Este repositorio contiene la documentación técnica y los scripts de implementación de la infraestructura de servidores para la organización ficticia NexoComercial. El objetivo fue proveer servicios de red, archivos, base de datos, web, seguridad y contenedores en un entorno virtualizado (VirtualBox) utilizando Ubuntu Server 22.04 LTS.
 
-🏗️ 2. Arquitectura de la Infraestructura
+2. Arquitectura de la Infraestructura
 Hypervisor: Oracle VirtualBox
 
 Sistema Operativo: Ubuntu Server 22.04 LTS
@@ -20,7 +20,7 @@ Red (Adaptador 2): Host-Only (192.168.56.20/24 - Administración)
 
 Cliente: Windows (Acceso vía SSH y Samba)
 
-⚙️ 3. Servicios Implementados
+3. Servicios Implementados
 SSH (22): Administración remota segura.
 
 UFW: Firewall con política restrictiva (Deny incoming).
@@ -33,7 +33,7 @@ Apache (80): Servidor web institucional.
 
 Docker (8080): Contenedor con Nginx para pruebas web.
 
-🚀 4. Guía de Despliegue (Reproducibilidad)
+4. Guía de Despliegue (Reproducibilidad)
 Si necesitas reconstruir este entorno desde cero, sigue estos pasos:
 
 4.1. Configuración de Red Estática (Netplan)
@@ -109,3 +109,10 @@ sudo mysqldump nexocomercial_db > /home/admin/backup_nexo.sql
 
 Restaurar respaldo:
 sudo mysql nexocomercial_db < /home/admin/backup_nexo.sql
+
+6. Notas de Seguridad
+No se almacenan contraseñas reales en este repositorio.
+
+Se aplicó el principio de mínimo privilegio.
+
+El firewall UFW bloquea conexiones no autorizadas.
