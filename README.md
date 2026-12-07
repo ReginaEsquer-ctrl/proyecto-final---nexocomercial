@@ -1,7 +1,11 @@
 Proyecto Final: Administración de Servidores - NexoComercial
+
 Estudiante: Regina Esquer Domínguez
+
 Matrícula: 240104
+
 Materia: Administración de Servidores LITI 7-A-11
+
 Maestro: Froylan Alonso Pérez Alanis
 
 1. Descripción del Proyecto
