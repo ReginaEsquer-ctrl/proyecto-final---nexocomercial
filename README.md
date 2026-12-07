@@ -42,7 +42,7 @@ network:
 
 Aplicar cambios: sudo netplan apply
 
-###4.2. Seguridad y Usuarios
+### 4.2. Seguridad y Usuarios
 bash
 # Configurar Firewall UFW
 sudo ufw default deny incoming
