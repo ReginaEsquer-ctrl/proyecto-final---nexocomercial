@@ -44,77 +44,134 @@ Si necesitas reconstruir este entorno desde cero, sigue estos pasos:
 Editar el archivo /etc/netplan/50-cloud-init.yaml:
 
 network:
+
 version: 2
+
 ethernets:
+
 enp0s3:
+
 dhcp4: true
+
 enp0s8:
+
 dhcp4: false
+
 addresses: [192.168.56.20/24]
 
 Aplicar cambios:
+
 sudo netplan apply
 
 4.2. Seguridad y Usuarios
+
 Configurar Firewall UFW:
+
 sudo ufw default deny incoming
+
 sudo ufw default allow outgoing
+
 sudo ufw allow ssh
+
 sudo ufw allow 'Apache Full'
+
 sudo ufw allow samba
+
 sudo ufw allow 8080/tcp
+
 sudo ufw enable
 
+
 Crear Usuarios y Grupos:
+
 sudo groupadd sysadmin
+
 sudo adduser soporte
+
 sudo usermod -aG sudo,sysadmin soporte
+
 sudo adduser usuario1
 
+
 4.3. Servidor de Archivos (Samba)
+
 Instalación y permisos:
+
 sudo apt install samba -y
+
 sudo mkdir -p /srv/nexocompartido
+
 sudo chown root:sysadmin /srv/nexocompartido
+
 sudo chmod 770 /srv/nexocompartido
 
+
 Editar /etc/samba/smb.conf y agregar al final:
+
 [NexoCompartido]
+
 path = /srv/nexocompartido
+
 valid users = @sysadmin
+
 read only = no
 
+
 Asignar contraseña y reiniciar el servicio:
+
 sudo smbpasswd -a soporte
+
 sudo systemctl restart smbd
 
+
 4.4. Base de Datos (MariaDB)
+
 Instalación:
+
 sudo apt install mariadb-server -y
+
 sudo mysql_secure_installation
 
+
 Crear la DB y el usuario (Reemplazar PASSWORD por una contraseña segura):
+
 sudo mysql -e "CREATE DATABASE nexocomercial_db;"
+
 sudo mysql -e "CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'PASSWORD';"
+
 sudo mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON nexocomercial_db.* TO 'app_user'@'localhost';"
 
+
 4.5. Servidor Web (Apache) y Contenedores (Docker)
+
 Instalación de Apache:
+
 sudo apt install apache2 -y
+
 (Crear archivo index.html en /var/www/html/)
 
+
 Instalación de Docker y despliegue de Nginx:
+
 sudo apt install docker.io -y
+
 sudo docker run -d -p 8080:80 --name mi_nginx nginx
 
+
 4.6. Respaldos y Restauración
+
 Generar respaldo:
+
 sudo mysqldump nexocomercial_db > /home/admin/backup_nexo.sql
 
+
 Restaurar respaldo:
+
 sudo mysql nexocomercial_db < /home/admin/backup_nexo.sql
 
+
 6. Notas de Seguridad
+
 No se almacenan contraseñas reales en este repositorio.
 
 Se aplicó el principio de mínimo privilegio.
